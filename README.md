@@ -1,45 +1,46 @@
 # Arguments for the existence of God
 
-Skeleton Next.js site for collecting arguments (often called proofs) for the existence of God. The landing page, shared layout, and section routes are in place. The writing, bibliography, and any comparison logic are left as TODOs for the owner.
+A source-driven account of classical and contemporary arguments for the existence of God. The site records what named authors state as premises and conclusions, what named critics state as objections, and what the 2020 PhilPapers Survey measured. It does not decide whether God exists.
 
-This is not a finished treatment of the arguments. Example records identify a slot (a well-known name and proponent) and leave premises, conclusions, and objections as placeholders.
+The published monograph is a zero-dependency static site compiled from the real research files:
 
-## Planned sections
+- `research/research-brief.md`
+- `research/findings.tsv` (ledger rows F001–F065)
+- `research/findings-log.md`
+- `research/wiki/` (9 syntheses, 21 sources, 16 entities, 13 concepts, plus the wiki index)
 
-| Route | Section |
+## Build
+
+Node.js is the only requirement. No npm packages are used.
+
+```bash
+node scripts/build.js
+```
+
+The compiler writes `_site/` with an allowlist of site assets, `_site/.nojekyll`, relative `./` asset paths, and hash routing (`#/...`) so the same files work at the repository root or under `https://acolyer13.github.io/proofs-of-god/`.
+
+Open `_site/index.html` through a local static server, for example:
+
+```bash
+python3 -m http.server 4173 --directory _site
+```
+
+Then visit `http://localhost:4173/#/`.
+
+## Site map
+
+| Hash route | Page |
 | --- | --- |
-| `/` | Landing page, with links and the example records |
-| `/overview` | Overview |
-| `/ontological` | Ontological arguments |
-| `/cosmological` | Cosmological arguments |
-| `/teleological` | Teleological arguments |
-| `/moral` | Moral arguments |
-| `/objections` | Objections and counterarguments |
-| `/sources` | Sources |
+| `#/` | Home, with the eight questions and the 2020 survey figures |
+| `#/q/q1` … `#/q/q8` | One page per brief question, with named authors beside named critics |
+| `#/findings` | Filterable explorer of every `findings.tsv` row |
+| `#/findings/F001` | One ledger row |
+| `#/wiki` | Wiki index |
+| `#/wiki/syntheses/q1-anselm-proslogion-2-3` | A compiled wiki page |
+| `#/search?q=Anselm` | Full-text search with type filters |
+| `#/brief` | Research brief |
+| `#/log` | Cycle log |
 
-## Argument records
+## GitHub Pages
 
-`src/data/arguments.ts` exports an `Argument` type and three clearly marked example entries:
-
-- `name`
-- `proponent`
-- `premises`
-- `conclusion`
-- `mainObjections`
-
-Replace those examples before treating anything on the site as a real formulation.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-To check the production build:
-
-```bash
-npm run build
-```
+`.github/workflows/pages.yml` builds on every push to `main`, on pull requests, and on manual dispatch. Pull-request runs compile and verify `_site/` without calling the Pages deploy actions, so checks can pass before Pages is enabled. After Pages is enabled, a push to `main` publishes `_site/`.
