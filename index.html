@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arguments for the existence of God</title>
+    <meta name="description" content="A source-driven monograph of classical and contemporary arguments for the existence of God, compiled from the research ledger and wiki.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%237a2e2a'/><text x='16' y='23' text-anchor='middle' font-size='18' fill='%23f4efe4'>A</text></svg>">
+    <link rel="stylesheet" href="./css/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="topbar">
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="sidenav">
+          <span class="sr-only">Open navigation</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <a class="brand" href="#/">
+          <span class="brand-kicker">A source-driven monograph</span>
+          <span class="brand-title">Arguments for the existence of God</span>
+        </a>
+        <div class="topbar-actions">
+          <label class="search-wrap">
+            <span class="sr-only">Search the corpus</span>
+            <input id="global-search" type="search" placeholder="Search claims, authors, sources…" autocomplete="off">
+          </label>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+            <span class="theme-label">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="sidenav" id="sidenav" aria-label="Primary">
+          <p class="nav-label">The eight questions</p>
+          <ol class="question-nav" id="question-nav"></ol>
+          <p class="nav-label">Corpus</p>
+          <ul class="plain-nav">
+            <li><a href="#/" data-nav="home">Home</a></li>
+            <li><a href="#/findings" data-nav="findings">Findings explorer</a></li>
+            <li><a href="#/wiki" data-nav="wiki">Wiki index</a></li>
+            <li><a href="#/brief" data-nav="brief">Research brief</a></li>
+            <li><a href="#/log" data-nav="log">Cycle log</a></li>
+            <li><a href="#/search" data-nav="search">Search</a></li>
+          </ul>
+          <p class="nav-label">Wiki</p>
+          <ul class="plain-nav">
+            <li><a href="#/wiki/syntheses" data-nav="syntheses">Syntheses</a></li>
+            <li><a href="#/wiki/sources" data-nav="sources">Sources</a></li>
+            <li><a href="#/wiki/entities" data-nav="entities">Entities</a></li>
+            <li><a href="#/wiki/concepts" data-nav="concepts">Concepts</a></li>
+          </ul>
+        </nav>
+
+        <main id="main" class="main" tabindex="-1">
+          <div id="app" class="app">
+            <p class="loading">Loading the research corpus…</p>
+          </div>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <p>This site records what named authors state, what named critics state, and what the 2020 PhilPapers Survey measured. It does not decide whether God exists.</p>
+        <p>Compiled from <code>research/findings.tsv</code> and <code>research/wiki/</code>. Rows F001–F065 are the legacy ledger.</p>
+      </footer>
+    </div>
+    <div id="search-panel" class="search-panel" hidden></div>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
